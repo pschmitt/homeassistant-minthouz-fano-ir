@@ -42,6 +42,25 @@ installation, copy `custom_components/minthouz_fano/` into Home Assistant's
 |-------|-------------|
 | [Infrared controls](docs/ir-controls.md) | Remote behavior, entity state and an ESPHome emitter example |
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.minthouz-fano-ir.url = "github:pschmitt/homeassistant-minthouz-fano-ir";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.minthouz-fano-ir.packages.${pkgs.stdenv.hostPlatform.system}.minthouz_fano
+  ];
+}
+```
+
+Or apply `inputs.minthouz-fano-ir.overlays.default` and use
+`pkgs.home-assistant-custom-components.minthouz_fano`.
+
 ## License
 
 [GPL-3.0](LICENSE).
